@@ -164,7 +164,7 @@
 
         <label class="check"><input type="checkbox" id="clean" checked>
           <span>No ATO-initiated SGC assessment or estimate in the 24 months before this payday
-            <small>Untick if the ATO has assessed or estimated an SGC liability for you in that period — the uplift stays 20 points higher.</small></span></label>
+            <small>Untick if the ATO has assessed or estimated an SGC liability for you in that period — the uplift stays 20 points higher. Assessments before 1 July 2026 are ignored.</small></span></label>
 
         <details class="adv">
           <summary>Advanced: GIC rate, wrong fund, contribution base</summary>
@@ -639,9 +639,16 @@
     if (adminPct > 60) { adminPct = 60; }
 
     var admin = (state === 'late') ? round2((finalShortfall + ne) * adminPct / 100) : 0;
-    var choice = (state === 'late' && i.wrongFund) ? round2(sg * 0.25) : 0;
-    var sgcTotal = round2(finalShortfall + ne + admin + choice);
-    var outlay = (state === 'late') ? round2(latePaid + sgcTotal) : sg;
+    var choice = (i.wrongFund && sg > 0) ? round2(sg * 0.25) : 0;
+    var sgcTotal;
+    if (state === 'late') {
+      sgcTotal = round2(finalShortfall + ne + admin + choice);
+    } else if (state === 'ontime') {
+      sgcTotal = choice;
+    } else {
+      sgcTotal = 0;
+    }
+    var outlay = (state === 'late') ? round2(latePaid + sgcTotal) : round2(sg + sgcTotal);
     var extra = round2(outlay - sg);
 
     return {
@@ -660,7 +667,11 @@
 
     if (c.state === 'ontime') {
       rows.push('<tr><td>Contribution received by the fund<small>' + fmtLong.format(i.paid) + ' — on or before the deadline</small></td><td class="r">' + money(c.sg) + '</td></tr>');
-      rows.push('<tr class="total"><td>Super guarantee charge</td><td class="r">$0.00</td></tr>');
+      if (i.wrongFund) {
+        rows.push('<tr><td>Choice loading<small>25% of the SG amount — the contribution went to the wrong fund</small></td><td class="r">' + money(c.choice) + '</td></tr>');
+        rows.push('<tr><td>Still to pay the chosen fund<small>The SG itself must reach the fund the employee chose</small></td><td class="r">' + money(c.sg) + '</td></tr>');
+      }
+      rows.push('<tr class="total"><td>Super guarantee charge</td><td class="r">' + money(c.sgcTotal) + '</td></tr>');
       rows.push('<tr class="total"><td>Total outlay</td><td class="r">' + money(c.outlay) + '</td></tr>');
     } else if (c.state === 'pending') {
       rows.push('<tr><td>Days from the as-at date to the deadline<small>No SGC accrues before the deadline</small></td><td class="r">' + Math.max(0, dayDiff(c.due, i.asat)) + ' days</td></tr>');
@@ -693,8 +704,8 @@
     var pill = $('resPill');
     pill.className = 'rh-pill';
     if (c.state === 'ontime') {
-      pill.textContent = 'On time — nothing to pay the ATO';
-      $('ansText').innerHTML = 'The contribution reached the fund on <b>' + fmtLong.format(i.paid) + '</b>. SG on this payday: <b>' + money(c.sg) + '</b>.';
+      pill.textContent = i.wrongFund ? 'On time — but choice loading applies' : 'On time — nothing to pay the ATO';
+      $('ansText').innerHTML = 'The contribution reached the fund on <b>' + fmtLong.format(i.paid) + '</b>. SG on this payday: <b>' + money(c.sg) + '</b>.' + (i.wrongFund ? ' Choice loading adds <b>' + money(c.choice) + '</b>.' : '');
     } else if (c.state === 'pending') {
       var left = dayDiff(c.due, i.paid ? i.paid : i.asat);
       pill.textContent = 'Due in ' + Math.max(0, left) + ' days';
@@ -733,6 +744,9 @@
     }
     if (c.state === 'ontime') {
       notes.push('<div class="callout good"><span class="ci">✅</span><div>Received in time. Keep the fund confirmation with the receipt date and the allocation file as evidence.</div></div>');
+    }
+    if (i.wrongFund) {
+      notes.push('<div class="callout warn"><span class="ci">⚠️</span><div>Choice loading applies even when the payment was on time. The SG itself still has to reach the fund the employee chose.</div></div>');
     }
     notes.push('<div class="callout"><span class="ci">ℹ️</span><div>SGC, including notional earnings and the uplift, is tax deductible from 1 July 2026. GIC on an SGC unpaid after assessment is not.</div></div>');
     $('resNotes').innerHTML = notes.join('');
