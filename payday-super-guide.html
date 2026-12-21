@@ -54,6 +54,22 @@
 .g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
 </style>
 <script async src="https://rulecalc.io/ga4.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Is the 7-day deadline calendar days or business days?","acceptedAnswer":{"@type":"Answer","text":"Business days. The contribution must be received by the fund within 7 business days after the payday, not dispatched within 7 calendar days. Weekends do not count and public holidays do not count, which is why the December deadline moves further than people expect: a payday of 15 December 2026 gives a deadline of 24 December, because a weekend and no intervening holiday sit between them, while a payday just before Easter can stretch further."}},
+    {"@type":"Question","name":"The fund rejected the payment. Do I get more time?","acceptedAnswer":{"@type":"Answer","text":"No. The ATO states that there is no extension to the 7-business-day deadline if a payment is rejected by the fund. A fund has three business days to allocate or reject a payment, not counting the day it is received, so an employer that pays on the last day of the window can learn about a rejection after the deadline has already passed. The practical fix is to pay as early in the window as possible and to keep the member details current."}},
+    {"@type":"Question","name":"What counts as qualifying earnings?","acceptedAnswer":{"@type":"Answer","text":"Qualifying earnings bring ordinary time earnings together with certain other payments, and the super guarantee is 12% of that base. Ordinary time earnings cover what is paid for ordinary hours plus over-award payments, shift loadings, commissions and some allowances; overtime is generally outside. Qualifying earnings is broader than OTE, so an employer that simply kept the old OTE calculation may be underpaying — and the SGC is calculated on qualifying earnings, not on salary and wages."}},
+    {"@type":"Question","name":"How does the $270,830 maximum contribution base work in practice?","acceptedAnswer":{"@type":"Answer","text":"It is an annual limit on the qualifying earnings that attract super guarantee for each employee. Once an employee's year-to-date qualifying earnings reach $270,830 in 2026-27, no further super guarantee is required for the rest of the financial year, and STP reporting stays at that figure. Because it is annual rather than monthly, the payday that crosses the line carries a partial amount and every later payday carries none. A large bonus is the usual way to reach it early."}},
+    {"@type":"Question","name":"Are there cases where the deadline is longer?","acceptedAnswer":{"@type":"Answer","text":"Yes, in limited circumstances — for example when making the first contribution for a new employee, where the employer may not yet hold the fund and member details. The ATO publishes the specific extensions on its payment deadlines page. The extension is narrow: it does not cover a rejected payment, a clearing delay, or an employer that simply missed the payday."}},
+    {"@type":"Question","name":"What exactly is the administrative uplift and can it be zero?","acceptedAnswer":{"@type":"Answer","text":"It is the enforcement component of the super guarantee charge, starting at 60% of the final shortfall plus notional earnings. It can fall to zero: a voluntary disclosure lodged within 30 days, combined with no ATO-initiated assessment in the two years before the payday, gives 0%. Being assessed with a recent history gives 60%. The full table has five timing bands and two history states, so the same shortfall can cost 0% or 60% depending entirely on when and whether the employer discloses."}},
+    {"@type":"Question","name":"Is the super guarantee charge still tax deductible?","acceptedAnswer":{"@type":"Answer","text":"Yes — this is one of the changes from 1 July 2026 that gets less attention than the deadline. Before Payday Super the SGC was not deductible; under the new rules it is. That does not make late payment cheap, because the uplift and the interest are still a cost and the unpaid super still has to be paid, but it does mean the after-tax cost of a charge is lower than the headline figure suggests."}},
+    {"@type":"Question","name":"Do I still lodge an SGC statement?","acceptedAnswer":{"@type":"Answer","text":"No. For paydays from 1 July 2026 the employer no longer lodges a super guarantee statement when the minimum amount is not paid in full and on time. The ATO calculates the charge and issues a notice of assessment for each QE day. That shifts the work: there is no form to complete, but there is also no self-assessment step where an employer can quietly choose how to characterise a late payment — the assessment is made on the ATO's data."}}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -82,8 +98,6 @@
   <nav class="g-nav" aria-label="Guide pages">
     <a href="./payday-super-calculator.html">Calculator</a>
     <a href="./payday-super-guide.html" aria-current="page">Guide</a>
-    <a href="./payday-super-examples.html">Worked examples</a>
-    <a href="./payday-super-faq.html">FAQ</a>
   </nav>
 </section>
 
@@ -144,7 +158,123 @@
     <li><b>Record the fund and the choice.</b> Choice loading is separate from the shortfall and survives even when the money arrives on time.</li>
     <li><b>If a mistake happens, pay first and disclose fast.</b> Late contributions reduce the shortfall, and an early voluntary disclosure can take the uplift from 60% to 0%.</li>
   </ul>
-  <p>The <a href="./payday-super-calculator.html">calculator</a> takes a payday, the qualifying earnings for it and the year-to-date figure, returns the deadline in business days, and prices the SGC if the payment was late or has not been made. The <a href="./payday-super-examples.html">worked examples</a> show four paydays on the same date, and the <a href="./payday-super-faq.html">FAQ</a> covers the new-employee extension and the deduction.</p>
+  <p>The <a href="./payday-super-calculator.html">calculator</a> takes a payday, the qualifying earnings for it and the year-to-date figure, returns the deadline in business days, and prices the SGC if the payment was late or has not been made. Theshow four paydays on the same date, and thecovers the new-employee extension and the deduction.</p>
+</section>
+
+
+<!-- Stage2 merge: au-calc/payday-super-examples.html -->
+<div id="examples">
+<section class="g-sec g-prose">
+  <h2>Step one: the deadline, in business days</h2>
+  <p>The payday is Tuesday 15 December 2026. Seven business days later is <b>Thursday 24 December 2026</b>: 16, 17 and 18 December take it to Friday the 18th; the weekend is skipped; 21, 22, 23 and 24 December are the fourth to seventh business days. Christmas Day, Boxing Day and the additional public holiday on 28 December fall after the deadline and do not move it — but they do mean the fund has fewer working days to allocate a payment made on the 24th.</p>
+  <p>This is the arithmetic most payroll teams get wrong in December. The 7 days are business days, the holidays that matter are the ones between the payday and the deadline, and the union of state and territory holidays is the conservative basis — a public holiday in any state is treated as a non-business day.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 1 — paid on 24 December: nothing to pay</h2>
+  <ol class="g-step">
+    <li><b>Super guarantee amount.</b> $5,000 × 12% = <b>$600.00</b>.</li>
+    <li><b>Received by the fund.</b> 24 December, the last business day of the window — an on-time eligible contribution.</li>
+    <li><b>SGC.</b> <b>$0.00</b>. No shortfall, no notional earnings, no uplift.</li>
+    <li><b>Total outlay.</b> $600.00, which is the correct amount.</li>
+  </ol>
+  <p>Note how little room there is: a payment initiated on 24 December that lands on 29 December is late, because the fund's three-day allocation window does not extend the deadline.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 2 — paid on 15 January 2027: a late contribution, but a small charge</h2>
+  <ol class="g-step">
+    <li><b>Days late.</b> From 24 December to 15 January = <b>22 days</b>.</li>
+    <li><b>Final shortfall.</b> <b>$0.00</b> — the $600 arrived before assessment, so it is a late eligible contribution and reduces the shortfall to nil.</li>
+    <li><b>Notional earnings.</b> $600 × ((1 + 0.1151 ÷ 365)<sup>22</sup> − 1) = <b>$4.18</b>. Interest stops when the shortfall is cleared, but it was accruing for 22 days.</li>
+    <li><b>Administrative uplift.</b> 60% of ($0.00 + $4.18) = <b>$2.51</b>.</li>
+    <li><b>SGC.</b> $0.00 + $4.18 + $2.51 = <b>$6.69</b>. Total outlay <b>$606.69</b>.</li>
+  </ol>
+  <p>This is the case that surprises people in the other direction: a genuinely late payment produces a charge of about 1.1% of the super, not 60%. The uplift bites on what is still unpaid, and the interest is the real cost. It is also the case where a voluntary disclosure matters least, because there is almost nothing left to uplift.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 3 — never paid, assessed on 31 January: the expensive one</h2>
+  <ol class="g-step">
+    <li><b>Days late.</b> 24 December to 31 January = <b>38 days</b>.</li>
+    <li><b>Final shortfall.</b> <b>$600.00</b> — nothing has been paid.</li>
+    <li><b>Notional earnings.</b> $600 × ((1 + 0.1151 ÷ 365)<sup>38</sup> − 1) = <b>$7.23</b>.</li>
+    <li><b>Administrative uplift.</b> 60% of ($600.00 + $7.23) = <b>$364.34</b>.</li>
+    <li><b>SGC.</b> $600.00 + $7.23 + $364.34 = <b>$971.57</b> — before the super itself is paid.</li>
+  </ol>
+  <p>So a $600 obligation becomes a $971.57 charge, and paying the $600 later does not refund the uplift. This is why the timing of a voluntary disclosure matters more than the size of the mistake: the same shortfall disclosed within 30 days with a clean record carries a 0% uplift, which would have made the charge about $7.23.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 4 — the cap: $30,000 of earnings with $250,000 already paid</h2>
+  <ol class="g-step">
+    <li><b>Remaining room.</b> $270,830 − $250,000 = <b>$20,830</b>.</li>
+    <li><b>Countable qualifying earnings.</b> min($30,000, $20,830) = <b>$20,830</b>.</li>
+    <li><b>Super guarantee amount.</b> $20,830 × 12% = <b>$2,499.60</b>, not $3,600.</li>
+    <li><b>Paid on time.</b> SGC $0.00; total outlay $2,499.60.</li>
+  </ol>
+  <p>The cap is annual, so the payday that crosses it carries a partial amount and every later payday in the financial year carries none. A payroll that simply multiplies each pay by 12% overpays $1,100 on this one payment — and, more importantly, pays super that is not required, which then has to be dealt with as a contribution rather than a correction.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>The fifth case: late and to the wrong fund</h2>
+  <p>Same $600, paid on 15 January 2027, but into a fund the employee did not choose. Choice loading is 25% of the super guarantee amount: <b>$150.00</b>. The rest of the charge mirrors Case 2 — $4.18 of notional earnings and $2.51 of uplift — so the SGC becomes <b>$156.69</b> and the total outlay <b>$756.69</b>. The lesson is that choice loading is not reduced by paying late, by disclosing early or by a clean compliance history: it is a separate component that only the right fund removes.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>All five cases together</h2>
+  <div class="g-tbl-wrap"><table class="g-tbl">
+    <thead><tr><th>Scenario</th><th class="r">SG</th><th class="r">Shortfall</th><th class="r">Interest</th><th class="r">Uplift</th><th class="r">Choice</th><th class="r">SGC</th><th class="r">Outlay</th></tr></thead>
+    <tbody>
+      <tr><td>Paid 24 Dec</td><td class="r">600.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">600.00</td></tr>
+      <tr><td>Paid 15 Jan</td><td class="r">600.00</td><td class="r">0.00</td><td class="r">4.18</td><td class="r">2.51</td><td class="r">0.00</td><td class="r">6.69</td><td class="r">606.69</td></tr>
+      <tr><td>Unpaid at 31 Jan</td><td class="r">600.00</td><td class="r">600.00</td><td class="r">7.23</td><td class="r">364.34</td><td class="r">0.00</td><td class="r">971.57</td><td class="r">971.57</td></tr>
+      <tr><td>Capped at $20,830</td><td class="r">2,499.60</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">2,499.60</td></tr>
+      <tr><td>Late, wrong fund</td><td class="r">600.00</td><td class="r">0.00</td><td class="r">4.18</td><td class="r">2.51</td><td class="r">150.00</td><td class="r">156.69</td><td class="r">756.69</td></tr>
+    </tbody>
+  </table></div>
+  <p class="g-small">All values in Australian dollars. General interest charge 11.51% compounded daily; administrative uplift at 60% with no compliance-history or voluntary-disclosure reduction. The calculator's uplift model is an approximation of the ATO's reduction table — for the exact percentage, use the ATO table in the guide.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>What the four cases say about timing</h2>
+  <p>The gap between Case 1 and Case 3 is $371.57 on a $600 obligation, and every dollar of it is decided by what happened between 24 December and 31 January. There is no version of this where a small employer can wait for a quiet week: the deadline is measured in business days from the payday, the fund needs three of them to allocate, and the charge is assessed rather than self-reported.</p>
+  <p>Run your own payday through the <a href="./payday-super-calculator.html">calculator</a>, and read the <a href="./payday-super-guide.html">guide</a> for the uplift reduction table and the new-employee extension.</p>
+</section>
+</div>
+
+<!-- Stage2 merge: au-calc/payday-super-faq.html -->
+<section class="g-sec g-prose g-faq" id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <details open><summary>Is the 7-day deadline calendar days or business days?</summary>
+    <p>Business days. The contribution must be received by the fund within 7 business days after the payday, not dispatched within 7 calendar days. Weekends do not count and public holidays do not count, which is why the December deadline moves further than people expect: a payday of 15 December 2026 gives a deadline of 24 December, because a weekend and no intervening holiday sit between them, while a payday just before Easter can stretch further.</p>
+  </details>
+
+  <details><summary>The fund rejected the payment. Do I get more time?</summary>
+    <p>No. The ATO states that there is no extension to the 7-business-day deadline if a payment is rejected by the fund. A fund has three business days to allocate or reject a payment, not counting the day it is received, so an employer that pays on the last day of the window can learn about a rejection after the deadline has already passed. The practical fix is to pay as early in the window as possible and to keep the member details current.</p>
+  </details>
+
+  <details><summary>What counts as qualifying earnings?</summary>
+    <p>Qualifying earnings bring ordinary time earnings together with certain other payments, and the super guarantee is 12% of that base. Ordinary time earnings cover what is paid for ordinary hours plus over-award payments, shift loadings, commissions and some allowances; overtime is generally outside. "Qualifying earnings" is broader than OTE, so an employer that simply kept the old OTE calculation may be underpaying — and the SGC is calculated on qualifying earnings, not on salary and wages.</p>
+  </details>
+
+  <details><summary>How does the $270,830 maximum contribution base work in practice?</summary>
+    <p>It is an annual limit on the qualifying earnings that attract super guarantee for each employee. Once an employee's year-to-date qualifying earnings reach $270,830 in 2026-27, no further super guarantee is required for the rest of the financial year, and STP reporting stays at that figure. Because it is annual rather than monthly, the payday that crosses the line carries a partial amount and every later payday carries none. A large bonus is the usual way to reach it early.</p>
+  </details>
+
+  <details><summary>Are there cases where the deadline is longer?</summary>
+    <p>Yes, in limited circumstances — for example when making the first contribution for a new employee, where the employer may not yet hold the fund and member details. The ATO publishes the specific extensions on its payment deadlines page. The extension is narrow: it does not cover a rejected payment, a clearing delay, or an employer that simply missed the payday.</p>
+  </details>
+
+  <details><summary>What exactly is the administrative uplift and can it be zero?</summary>
+    <p>It is the enforcement component of the super guarantee charge, starting at 60% of the final shortfall plus notional earnings. It can fall to zero: a voluntary disclosure lodged within 30 days, combined with no ATO-initiated assessment in the two years before the payday, gives 0%. Being assessed with a recent history gives 60%. The full table has five timing bands and two history states, so the same shortfall can cost 0% or 60% depending entirely on when and whether the employer discloses.</p>
+  </details>
+
+  <details><summary>Is the super guarantee charge still tax deductible?</summary>
+    <p>Yes — this is one of the changes from 1 July 2026 that gets less attention than the deadline. Before Payday Super the SGC was not deductible; under the new rules it is. That does not make late payment cheap, because the uplift and the interest are still a cost and the unpaid super still has to be paid, but it does mean the after-tax cost of a charge is lower than the headline figure suggests.</p>
+  </details>
+
+  <details><summary>Do I still lodge an SGC statement?</summary>
+    <p>No. For paydays from 1 July 2026 the employer no longer lodges a super guarantee statement when the minimum amount is not paid in full and on time. The ATO calculates the charge and issues a notice of assessment for each QE day. That shifts the work: there is no form to complete, but there is also no self-assessment step where an employer can quietly choose how to characterise a late payment — the assessment is made on the ATO's data.</p>
+  </details>
+</section>
+<section class="g-sec g-prose">
+  <h2>Numbers first, then the calendar</h2>
+  <p>The <a href="./payday-super-calculator.html">calculator</a> returns the deadline in business days, the super guarantee amount for the payday and the SGC if the money is late or missing. The <a href="./payday-super-guide.html">guide</a> has the statutory detail and the ATO's uplift table, and the <a href="#examples">worked examples</a> take five scenarios through to the dollar.</p>
 </section>
 
 <section class="g-sec g-prose" id="sources">
